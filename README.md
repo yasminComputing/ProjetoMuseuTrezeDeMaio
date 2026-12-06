@@ -1,5 +1,5 @@
 # Trabalho Final — Museu Treze de Maio
-Este trabalho foi desenvolvido para a disciplina de **Laboratório de Desenvolvimento de Software**, ministrada pelo professor Ricardo F. da Silva.
+Este trabalho foi desenvolvido para a disciplina de **Laboratório de Desenvolvimento de Software**, ministrada pelo professor Ricardo F. da Silva. Realizado individualmente por Yasmin Tavares.
 
 O objetivo deste README é apresentar as funcionalidades implementadas e as principais classes desenvolvidas para o projeto.
 
@@ -46,3 +46,143 @@ O histórico de registros tem como objetivo armazenar as ações realizadas pelo
 - Cadastro e edição de notícias.
 
 Cada registro contém a descrição da ação realizada e, quando aplicável, o motivo informado para a alteração, permitindo manter um histórico das operações executadas no sistema.
+
+---
+## Classes
+ 
+### `controller`
+Controlam as telas JavaFX: recebem as ações do usuário e chamam os DAOs.
+ 
+- `AdministradorController`: controla a tela principal do administrador e a navegação para as demais telas.
+- `CategoriaController`: controla o cadastro de categorias.
+- `EditarNoticiaController`: controla a edição de uma notícia já cadastrada.
+- `EditarPerfilController`: controla a edição dos dados do próprio usuário.
+- `EditorController`: controla a tela principal do editor.
+- `FeedController`: controla a listagem do feed e o filtro por categoria.
+- `FeedNoticiaController`: controla a exibição de cada notícia no feed e a visualização completa.
+- `GerenciarSituacaoController`: controla a alteração da situação da notícia (rascunho, publicada ou arquivada).
+- `GerenciarUsuariosController`: controla a listagem de usuários e a ativação e desativação feita pelo administrador.
+- `LeitorController`: controla a tela principal do leitor.
+- `LogHistoricoController`: controla a exibição do histórico de registro.
+- `MinhasNoticiasController`: controla a listagem das notícias cadastradas pelo editor.
+- `NoticiaController`: controla o cadastro de notícias.
+- `UsuarioController`: controla o login e o cadastro de usuários.
+ 
+---
+### `model`
+Classes de domínio do sistema que segue o mesmo padrão declaro no script do MySQL
+- `CategoriaModel`: representa uma categoria de notícia (tabela `CATEGORIA`).
+- `LogHistoricoModel`: representa um registro do histórico de ações (tabela `LOG_HISTORICO`).
+- `NoticiasModel`: representa uma notícia (tabela `NOTICIAS`).
+- `Perfil`: enumeração dos perfis de acesso (`ADMINISTRADOR`, `EDITOR` e `LEITOR`).
+- `Sessao`: guarda o usuário que está logado enquanto o sistema está em uso.
+- `Situacao`: enumeração da situação da notícia (`RASCUNHO`, `PUBLICADA` e `ARQUIVADA`).
+- `UsuarioModel`: representa um usuário (tabela `USUARIO`).
+ 
+---
+### `repository`
+Acesso ao banco de dados via JDBC com `PreparedStatement`.
+- `CategoriaDAO`: operações de banco da tabela de categorias.
+- `ConexaoBanco`: abre a conexão com o MySQL, lendo as credenciais do arquivo `database.properties`.
+- `LogHistoricoDAO`: operações de banco do histórico de registro.
+- `NoticiaDAO`: operações de banco da tabela de notícias.
+- `UsuarioDAO`: operações de banco da tabela de usuários.
+ 
+---
+### `executáveis`
+- `HelloApplication`: classe principal do JavaFX. Inicia a aplicação, abre a tela de login e verifica se já existe um administrador,caso não exista será criado.
+- `Laucher`: classe que chama o `main` para iniciar a aplicação.
+ 
+---
+### Pasta `resources`
+ 
+- `imagens`: armazena as capas das notícias. Ao selecionar uma imagem, o sistema faz uma cópia dela nessa pasta, para que ela possa ser visualizada quando o leitor clicar na notícia.
+- `database.properties.example`: modelo do arquivo de configuração do banco. Nele é colocada a senha do MySQL para que o sistema consiga acessar as tabelas.
+ 
+`view` (telas em FXML):
+- `CadastroNoticia`: tela de cadastro de notícias.
+- `CadastroCategorias`: tela de cadastro de categorias.
+- `EditarNoticias`: tela de edição de notícias.
+- `EditarPerfil`: tela de edição dos dados do usuário.
+- `FeedNoticias`: tela do feed com as notícias publicadas.
+- `GerenciarSituacao`: tela para alterar a situação das notícias.
+- `GerenciarUsuario`: tela de gerenciamento de usuários (ativar e desativar).
+- `LogHistorico`: tela do histórico de registro.
+- `Login`: tela de login.
+- `MinhasNoticias`: tela com as notícias do editor.
+- `TelaAdministrador`: tela principal do administrador.
+- `TelaEditor`: tela principal do editor.
+- `TelaLeitor`: tela principal do leitor.
+- `VisualizarNoticia`: tela de visualização completa da notícia.
+
+---
+## Banco de dados
+ 
+Banco: `banco_museu_treze_maio` (MySQL).
+ 
+**Script SQL:** `banco_museu_treze_maio.sql`
+ 
+**Diagrama entidade-relacionamento:**
+ 
+<p align ="center">
+  <img src="diagrama_museu/imagem_diagrama.png" alt="Diagrama entidade-relacionamento" width="600"><br>
+</p>
+ 
+Tabelas:
+ 
+- `USUARIO`: usuários do sistema, com perfil de acesso e situação (ativo ou desativo).
+- `CATEGORIA`: categorias das notícias.
+- `NOTICIAS`: notícias, ligadas a um usuário e a uma categoria.
+- `LOG_HISTORICO`: histórico das ações realizadas pelos usuários.
+  
+---
+### Tecnologias usadas
+- **Java versão:** 17
+- **JavaFX versão:** 0.0.8
+- **MySQL (JDBC):** 8.4.0
+- **BootstrapFX versão:** 0.4.0
+- **Maven versão: Bundled (Maven 3)** - 3.9.16
+- **MySQL Workbench versão:** 8.0.46
+- **IntelliJ IDEA versão:**: 2026.3.0.1
+---
+## Como rodar?
+ 
+### 1. Clonar o repositório
+ 
+```bash
+git clone [PREENCHER link do repositório]
+```
+ 
+### 2. Preparar o banco de dados
+No MySQL Workbench, execute o script de criação do banco e das tabelas:
+  - `CREATE DATABASE banco_museu_treze_maio;`
+  - `USE banco_museu_treze_maio;`
+  - `CREATE TABLE....`
+ 
+ ---
+### 3. Configurar a senha do banco
+ 
+1. Na pasta `src/main/resources`, o aqruivo `database.properties.example` deve ser retirado o `.example` ficando`database.properties`.
+2. Abra o `database.properties` e coloque os seus dados do MySQL:
+ 
+```properties
+db.url=jdbc:mysql://localhost:3306/banco_museu_treze_maio?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+db.user=root
+db.password=SUA_SENHA_DO_MYSQL
+```
+---
+### 4. Executar o projeto
+ 
+Pela linha de comando, na pasta do projeto:
+ 
+```bash
+mvn clean javafx:run
+```
+ 
+Ou, pela IDE, execute a classe `Laucher`.
+ 
+### 5. Fazer login
+ Usar o administrador criado automaticamente pelo sistema:
+- E-mail: administrador@museu.com
+- Senha: 1234567
+A partir dele cadastre os editores e leitores.
