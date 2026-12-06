@@ -150,7 +150,7 @@ Tabelas:
 ### 1. Clonar o repositório
  
 ```bash
-git clone [PREENCHER link do repositório]
+git clone https://github.com/yasminComputing/ProjetoMuseuTrezeDeMaio.git
 ```
  
 ### 2. Preparar o banco de dados
