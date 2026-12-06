@@ -6,11 +6,11 @@ O objetivo deste README é apresentar as funcionalidades implementadas e as prin
 ## Funcionalidades
 ### 1. Gerenciamento de Usuários
 O sistema possui três tipos de usuários, cada um com permissões específicas:
-- **ADMINISTRADOR:** possui permissão para cadastrar novos usuários com os perfis de leitor ou editor, ativar e desativar usuários existentes, além de cadastrar novas categorias no sistema.
+- **ADMINISTRADOR:** possui permissão para cadastrar novos usuários com os perfis de leitor ou editor, ativar e desativar usuários existentes, além de cadastrar novas categorias no sistema. Também acessa o painel de notícias somente as PUBLICADAS.
 - **EDITOR:** pode cadastrar e editar notícias, definindo sua situação como rascunho, publicada ou arquivada. Também pode consultar o histórico de registros das ações realizadas no sistema.
 - **LEITOR:** possui acesso somente às notícias publicadas pelos editores, podendo visualizar seu conteúdo completo e filtrar as notícias por categoria.
 
-**Observação:** O administrador é criado automaticamente ao executar o programa. A classe principal verifica se já existe algum administrador cadastrado no banco de dados. Caso não exista, um novo usuário administrador é criado, permitindo realizar o primeiro login e cadastrar os demais usuários.
+**Observação:** O administrador é criado automaticamente ao executar o programa. A classe principal verifica se já existe algum administrador cadastrado no banco de dados. Caso não exista, um novo usuário administrador é criado, permitindo realizar o primeiro login e cadastrar os demais usuários. Além de ser cadastrados 2 notícias exemplos vinculados com seu identificador.
 
 As credenciais iniciais são:
 - **E-mail:** administrador@museu.com
