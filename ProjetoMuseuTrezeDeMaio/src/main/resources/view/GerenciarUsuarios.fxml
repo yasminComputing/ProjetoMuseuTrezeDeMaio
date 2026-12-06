@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17.0.12"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.projetomuseutrezedemaio.controller.GerenciarUsuariosController"
+           prefWidth="620.0" prefHeight="700.0"
+           styleClass="root-verde"
+           stylesheets="@login.css">
+
+    <children>
+        <VBox alignment="CENTER_LEFT" spacing="10" maxWidth="560" styleClass="card">
+            <padding>
+                <Insets top="25" right="25" bottom="25" left="25"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <ImageView fitHeight="60" preserveRatio="true">
+                    <image>
+                        <Image url="@imagem_logo_museu.jpg"/>
+                    </image>
+                </ImageView>
+                <VBox spacing="4">
+                    <Label text="Gerenciamento de Usuários" styleClass="titulo"/>
+                    <Label text="Gerencie os acessos ao sistema do Museu Treze de Maio"
+                           styleClass="subtitulo" wrapText="true"/>
+                </VBox>
+            </HBox>
+
+            <Separator/>
+
+            <Label text="Cadastrar novo usuário" styleClass="rotulo"/>
+
+            <GridPane hgap="15" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <Label text="Nome:" styleClass="rotulo" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Label text="E-mail:" styleClass="rotulo" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <TextField fx:id="txtNome" promptText="Nome do usuário" styleClass="campo"
+                           maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+
+                <TextField fx:id="txtEmail" promptText="E-mail" styleClass="campo"
+                           maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Senha:" styleClass="rotulo" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <Label text="Perfil:" styleClass="rotulo" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <PasswordField fx:id="txtSenha" promptText="Senha" styleClass="campo"
+                               maxWidth="Infinity" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+
+                <ComboBox fx:id="cmbPerfil" promptText="Selecione o perfil" styleClass="campo"
+                          maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            </GridPane>
+
+            <Button text="CADASTRAR USUÁRIO" onAction="#onCadastrar"
+                    styleClass="botao-entrar" maxWidth="Infinity"/>
+
+            <Label fx:id="lblMensagem" wrapText="true" styleClass="mensagem-erro"/>
+
+            <Separator/>
+
+            <Label text="Usuários cadastrados" styleClass="rotulo"/>
+
+            <ListView fx:id="listaUsuarios" prefHeight="220" VBox.vgrow="ALWAYS"/>
+
+            <HBox alignment="CENTER" spacing="15">
+                <Button text="ATIVAR" onAction="#onAtivar" styleClass="botao-entrar"
+                        HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button text="DESATIVAR" onAction="#onDesativar" styleClass="botao-secundario"
+                        HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            </HBox>
+        </VBox>
+    </children>
+</StackPane>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane prefHeight="640.0" prefWidth="900.0"
+           styleClass="root-verde"
+           stylesheets="@login.css"
+           xmlns="http://javafx.com/javafx/17.0.12"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.projetomuseutrezedemaio.controller.LogHistoricoController">
+
+    <children>
+        <VBox spacing="12.0" maxWidth="840.0" maxHeight="580.0" styleClass="card">
+            <padding>
+                <Insets top="25.0" right="30.0" bottom="25.0" left="30.0"/>
+            </padding>
+
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                    <ImageView fitHeight="60.0" preserveRatio="true">
+                        <image>
+                            <Image url="@imagem_logo_museu.jpg"/>
+                        </image>
+                    </ImageView>
+                    <VBox spacing="4.0">
+                        <Label text="HISTÓRICO DE AÇÕES" styleClass="titulo"/>
+                        <Label text="Acompanhe as ações realizadas pelos usuários no sistema"
+                               styleClass="subtitulo"/>
+                    </VBox>
+                </HBox>
+
+                <Separator/>
+
+                <TableView fx:id="tabelaHistorico" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colunaId" text="ID" prefWidth="50.0"/>
+                        <TableColumn fx:id="colunaUsuario" text="Usuário" prefWidth="140.0"/>
+                        <TableColumn fx:id="colunaAcao" text="Ação" prefWidth="110.0"/>
+                        <TableColumn fx:id="colunaEntidade" text="Entidade" prefWidth="110.0"/>
+                        <TableColumn fx:id="colunaDescricao" text="Descrição" prefWidth="270.0"/>
+                        <TableColumn fx:id="colunaData" text="Data/Hora" prefWidth="120.0"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                </TableView>
+
+                <HBox spacing="10.0">
+                    <Button text="ATUALIZAR" onAction="#atualizarHistorico" styleClass="botao-entrar"
+                            HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+
+                    <Button text="VOLTAR" onAction="#voltar" styleClass="botao-secundario"
+                            HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</StackPane>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane prefHeight="680.0" prefWidth="850.0"
+           styleClass="root-verde"
+           stylesheets="@login.css"
+           xmlns="http://javafx.com/javafx/17.0.12"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.projetomuseutrezedemaio.controller.FeedController">
+
+    <children>
+        <VBox spacing="12.0" maxWidth="780.0" maxHeight="620.0" styleClass="card">
+            <padding>
+                <Insets top="25.0" right="30.0" bottom="25.0" left="30.0"/>
+            </padding>
+
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                    <ImageView fitHeight="65.0" preserveRatio="true">
+                        <image>
+                            <Image url="@imagem_logo_museu.jpg"/>
+                        </image>
+                    </ImageView>
+
+                    <VBox spacing="4.0">
+                        <Label text="Notícias do Museu Treze de Maio" styleClass="titulo"/>
+                        <Label text="Acompanhe as novidades e atividades do museu" styleClass="subtitulo"/>
+                    </VBox>
+                </HBox>
+
+                <Separator/>
+
+                <ComboBox fx:id="cmbCategoria" maxWidth="Infinity"
+                          promptText="Todas as categorias" styleClass="campo"/>
+
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER"
+                            prefHeight="390.0" VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox fx:id="listaNoticias" spacing="15.0">
+                            <padding>
+                                <Insets top="5.0" bottom="10.0" left="5.0" right="5.0"/>
+                            </padding>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <Button text="VOLTAR" maxWidth="Infinity" onAction="#voltar" styleClass="botao-secundario"/>
+            </children>
+        </VBox>
+    </children>
+</StackPane>

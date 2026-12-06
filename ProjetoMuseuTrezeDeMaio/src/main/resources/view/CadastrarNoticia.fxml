@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.projetomuseutrezedemaio.controller.NoticiaController"
+           prefWidth="650" prefHeight="720"
+           styleClass="root-verde"
+           stylesheets="@login.css">
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER"
+                style="-fx-background-color: transparent;">
+        <content>
+            <VBox alignment="CENTER" style="-fx-background-color: transparent;">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <VBox alignment="CENTER_LEFT" spacing="12" maxWidth="500" styleClass="card">
+                    <padding>
+                        <Insets top="25" right="30" bottom="25" left="30"/>
+                    </padding>
+
+                    <VBox alignment="CENTER" spacing="6">
+                        <ImageView fitHeight="70" preserveRatio="true">
+                            <image>
+                                <Image url="@imagem_logo_museu.jpg"/>
+                            </image>
+                        </ImageView>
+                        <Label text="CADASTRAR NOTÍCIA" styleClass="titulo"/>
+                        <Label text="Preencha os dados da notícia" styleClass="subtitulo"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Título" styleClass="rotulo"/>
+                        <TextField fx:id="txtTitulo" promptText="Digite o título" styleClass="campo"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Resumo" styleClass="rotulo"/>
+                        <TextArea fx:id="txtResumo" prefRowCount="3"
+                                  promptText="Digite um breve resumo"
+                                  wrapText="true" styleClass="campo"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Texto da notícia" styleClass="rotulo"/>
+                        <TextArea fx:id="txtTexto" prefRowCount="6"
+                                  promptText="Digite o conteúdo da notícia"
+                                  wrapText="true" styleClass="campo"/>
+                    </VBox>
+
+                    <HBox spacing="12">
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Categoria" styleClass="rotulo"/>
+                            <ComboBox fx:id="cmbCategoria" maxWidth="Infinity"
+                                      promptText="Selecione uma categoria" styleClass="campo"/>
+                        </VBox>
+
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Situação" styleClass="rotulo"/>
+                            <ComboBox fx:id="cmbSituacao" maxWidth="Infinity" styleClass="campo"/>
+                        </VBox>
+                    </HBox>
+
+                    <VBox spacing="8">
+                        <Label text="Imagem de capa" styleClass="rotulo"/>
+
+                        <ImageView fx:id="imgCapa" fitWidth="250" fitHeight="150"
+                                   preserveRatio="true" smooth="true"/>
+
+                        <Button fx:id="btnSelecionarImagem" text="Selecionar imagem"
+                                onAction="#onSelecionarImagem"
+                                styleClass="botao-secundario" maxWidth="Infinity"/>
+
+                        <Label fx:id="lblImagem" text="Nenhuma imagem selecionada"
+                               styleClass="subtitulo" wrapText="true"/>
+                    </VBox>
+
+                    <CheckBox fx:id="chkDestaque" text="Notícia em destaque"/>
+
+                    <Label fx:id="lblMensagem" styleClass="mensagem-erro" wrapText="true"/>
+
+                    <Button text="SALVAR NOTÍCIA" onAction="#onSalvar"
+                            maxWidth="Infinity" styleClass="botao-entrar"/>
+
+                    <Button text="VOLTAR" onAction="#voltar"
+                            maxWidth="Infinity" styleClass="botao-secundario"/>
+                </VBox>
+            </VBox>
+        </content>
+    </ScrollPane>
+</StackPane>

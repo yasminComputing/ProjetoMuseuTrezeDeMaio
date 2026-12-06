@@ -1,0 +1,168 @@
+/* Paleta baseada na logo do Museu Treze de Maio */
+
+.root-verde {
+    -fx-background-color: linear-gradient(to bottom, #2A5C3A, #1B3D26);
+}
+
+/* ---------- Cartão ---------- */
+.card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #111111;
+    -fx-border-width: 0 0 4 0;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 16, 0.2, 0, 4);
+}
+
+/* ---------- Textos ---------- */
+.titulo {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.subtitulo {
+    -fx-font-size: 13px;
+    -fx-text-fill: #555555;
+}
+
+.rotulo {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F4D2E;
+}
+
+.mensagem-erro {
+    -fx-text-fill: #B3261E;
+    -fx-font-size: 12px;
+}
+
+/* ---------- Campos ---------- */
+.campo {
+    -fx-background-color: #F4F4F2;
+    -fx-border-color: #BDBDBD;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 8 10 8 10;
+    -fx-text-fill: #111111;
+    -fx-prompt-text-fill: #8A8A8A;
+}
+
+.campo:focused {
+    -fx-border-color: #1F4D2E;
+    -fx-border-width: 2;
+    -fx-background-color: #FFFFFF;
+}
+
+/* ComboBox e TextArea com o mesmo visual dos campos */
+.combo-box.campo {
+    -fx-padding: 2 0 2 0;
+}
+
+.text-area.campo {
+    -fx-padding: 0;
+}
+
+.text-area.campo .content {
+    -fx-background-color: transparent;
+}
+
+.text-area.campo,
+.text-area.campo .scroll-pane,
+.text-area.campo .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ---------- Botões ---------- */
+.botao-entrar {
+    -fx-background-color: #1F4D2E;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 10 0 10 0;
+    -fx-cursor: hand;
+}
+
+.botao-entrar:hover {
+    -fx-background-color: #111111;
+}
+
+.botao-entrar:pressed {
+    -fx-background-color: #000000;
+}
+
+/* Botão secundário (Voltar / Sair) */
+.botao-secundario {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1F4D2E;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-border-color: #1F4D2E;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 9 0 9 0;
+    -fx-cursor: hand;
+}
+
+.botao-secundario:hover {
+    -fx-background-color: #EAF1EC;
+}
+
+.botao-secundario:pressed {
+    -fx-background-color: #D5E3D9;
+}
+
+/* ---------- Tabelas, listas e rolagem ---------- */
+.table-view, .list-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #BDBDBD;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #F4F4F2;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #1F4D2E;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected,
+.list-cell:selected {
+    -fx-background-color: #1F4D2E;
+}
+
+.table-row-cell:selected .text,
+.table-row-cell:selected .table-cell,
+.list-cell:selected {
+    -fx-text-fill: #FFFFFF;
+}
+
+.card .scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: #E0E0DC;
+    -fx-border-radius: 6;
+}
+
+.card .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.check-box {
+    -fx-text-fill: #1F4D2E;
+    -fx-font-weight: bold;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #FFFFFF;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #1F4D2E;
+    -fx-border-color: #1F4D2E;
+}

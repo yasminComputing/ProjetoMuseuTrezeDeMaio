@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane prefHeight="680.0" prefWidth="850.0"
+           styleClass="root-verde"
+           stylesheets="@login.css"
+           xmlns="http://javafx.com/javafx/17.0.12"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.projetomuseutrezedemaio.controller.FeedNoticiaController">
+
+    <children>
+        <VBox spacing="12.0" maxWidth="780.0" maxHeight="620.0" styleClass="card">
+            <padding>
+                <Insets top="25.0" right="30.0" bottom="25.0" left="30.0"/>
+            </padding>
+
+            <children>
+                <Label text="Notícias do Museu Treze de Maio" styleClass="subtitulo"/>
+
+                <Label fx:id="lblTitulo" styleClass="titulo" wrapText="true"/>
+
+                <HBox spacing="15.0">
+                    <Label fx:id="lblCategoria" styleClass="rotulo"/>
+                    <Label fx:id="lblData" styleClass="rotulo"/>
+                    <Label fx:id="lblAutor" styleClass="rotulo"/>
+                </HBox>
+
+                <Separator/>
+
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER"
+                            prefHeight="350.0" VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox spacing="12.0">
+                            <padding>
+                                <Insets top="10.0" bottom="10.0" left="10.0" right="10.0"/>
+                            </padding>
+
+                            <ImageView fx:id="imgCapa" fitWidth="650.0" fitHeight="250.0"
+                                       preserveRatio="true" smooth="true"/>
+
+                            <Label text="Resumo" styleClass="rotulo"/>
+                            <Label fx:id="lblResumo" wrapText="true"/>
+
+                            <Separator/>
+
+                            <Label text="Conteúdo" styleClass="rotulo"/>
+                            <Label fx:id="lblConteudo" wrapText="true"/>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <Button text="VOLTAR" maxWidth="Infinity" onAction="#voltar" styleClass="botao-secundario"/>
+            </children>
+        </VBox>
+    </children>
+</StackPane>

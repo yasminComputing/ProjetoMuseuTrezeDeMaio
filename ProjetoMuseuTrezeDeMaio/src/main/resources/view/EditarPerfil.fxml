@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.projetomuseutrezedemaio.controller.EditarPerfilController"
+           prefWidth="480" prefHeight="580"
+           styleClass="root-verde"
+           stylesheets="@login.css">
+
+    <VBox alignment="CENTER_LEFT" spacing="10" maxWidth="380" styleClass="card">
+        <padding>
+            <Insets top="30" right="30" bottom="30" left="30"/>
+        </padding>
+
+        <VBox alignment="CENTER" spacing="6">
+            <ImageView fitHeight="80" preserveRatio="true">
+                <image>
+                    <Image url="@imagem_logo_museu.jpg"/>
+                </image>
+            </ImageView>
+            <Label text="EDITAR MEUS DADOS" styleClass="titulo"/>
+            <Label text="Atualize suas informações de acesso" styleClass="subtitulo"/>
+            <VBox.margin>
+                <Insets bottom="8"/>
+            </VBox.margin>
+        </VBox>
+
+        <Label text="Nome" styleClass="rotulo"/>
+        <TextField fx:id="txtNome" promptText="Digite seu nome" styleClass="campo"/>
+
+        <Label text="E-mail" styleClass="rotulo"/>
+        <TextField fx:id="txtEmail" promptText="Digite seu e-mail" styleClass="campo"/>
+
+        <Label text="Nova senha" styleClass="rotulo"/>
+        <PasswordField fx:id="txtSenha" promptText="Digite uma nova senha" styleClass="campo"/>
+
+        <Label fx:id="lblMensagem" styleClass="mensagem-erro" wrapText="true"/>
+
+        <Button text="SALVAR ALTERAÇÕES" onAction="#salvarPerfil"
+                maxWidth="Infinity" styleClass="botao-entrar"/>
+
+        <Button text="VOLTAR" onAction="#voltar"
+                maxWidth="Infinity" styleClass="botao-secundario"/>
+    </VBox>
+</StackPane>

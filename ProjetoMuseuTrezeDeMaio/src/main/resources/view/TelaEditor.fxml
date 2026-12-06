@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane prefHeight="580" prefWidth="460.0"
+           styleClass="root-verde"
+           stylesheets="@login.css"
+           xmlns="http://javafx.com/javafx/17.0.12"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.projetomuseutrezedemaio.controller.EditorController">
+
+    <children>
+        <VBox alignment="CENTER" maxWidth="360.0" spacing="12.0" styleClass="card">
+            <padding>
+                <Insets bottom="30.0" left="30.0" right="30.0" top="30.0"/>
+            </padding>
+
+            <children>
+                <ImageView fitHeight="90.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@imagem_logo_museu.jpg"/>
+                    </image>
+                </ImageView>
+
+                <Label text="Painel do Editor" styleClass="titulo"/>
+
+                <Label fx:id="lblBemVindo" text="Bem-vindo! Escolha uma opção:" styleClass="subtitulo"/>
+
+                <Button text="NOVA NOTÍCIA" maxWidth="Infinity" onAction="#cadastrarNovaNoticia" styleClass="botao-entrar"/>
+
+                <Button text="MINHAS NOTÍCIAS" maxWidth="Infinity" onAction="#abrirMinhasNoticias" styleClass="botao-entrar"/>
+
+                <Button text="PUBLICAR / ARQUIVAR" maxWidth="Infinity" onAction="#gerenciarSituacao" styleClass="botao-entrar"/>
+
+                <Button text="EDITAR MEUS DADOS" maxWidth="Infinity" onAction="#editarPerfil" styleClass="botao-entrar"/>
+
+                <Button fx:id = "btnLogHistorico" text="ACESSAR HISTÓRICO" maxWidth="Infinity" onAction="#abrirLogHistorico" styleClass="botao-entrar"/>
+
+                <Button text="SAIR" maxWidth="Infinity" onAction="#sair" styleClass="botao-secundario"/>
+            </children>
+        </VBox>
+    </children>
+</StackPane>

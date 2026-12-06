@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane prefHeight="480" prefWidth="460.0"
+           styleClass="root-verde"
+           stylesheets="@login.css"
+           xmlns="http://javafx.com/javafx/17.0.12"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.projetomuseutrezedemaio.controller.LeitorController">
+
+    <children>
+        <VBox alignment="CENTER" maxWidth="360.0" spacing="12.0" styleClass="card">
+            <padding>
+                <Insets bottom="30.0" left="30.0" right="30.0" top="30.0"/>
+            </padding>
+
+            <children>
+                <ImageView fitHeight="90.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@imagem_logo_museu.jpg"/>
+                    </image>
+                </ImageView>
+
+                <Label text="Área do Leitor" styleClass="titulo"/>
+
+                <Label fx:id="lblBemVindo" text="Bem-vindo! Acompanhe as novidades do museu:" styleClass="subtitulo" wrapText="true"/>
+
+                <Button text="VER FEED DE NOTÍCIAS" maxWidth="Infinity" onAction="#abrirFeed" styleClass="botao-entrar"/>
+
+                <Button text="EDITAR MEUS DADOS" maxWidth="Infinity" onAction="#abrirEditarPerfil" styleClass="botao-entrar"/>
+
+                <Button text="SAIR" maxWidth="Infinity" onAction="#sair" styleClass="botao-secundario"/>
+            </children>
+        </VBox>
+    </children>
+</StackPane>

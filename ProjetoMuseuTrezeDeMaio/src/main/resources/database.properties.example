@@ -1,0 +1,3 @@
+db.url=jdbc:mysql://localhost:3306/banco_museu_treze_maio?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+db.user=root
+db.password=INSIRA_SENHA_DO_SEU_MYSQL

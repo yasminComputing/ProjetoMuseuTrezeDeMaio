@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane prefHeight="520.0" prefWidth="460.0" styleClass="root-verde" stylesheets="@login.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.projetomuseutrezedemaio.controller.UsuarioController">
+    <children>
+        <VBox alignment="CENTER_LEFT" maxWidth="360.0" spacing="10.0" styleClass="card">
+            <padding>
+                <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+            </padding>
+            <children>
+                <VBox alignment="CENTER" maxWidth="Infinity" spacing="6.0">
+                    <children>
+                        <ImageView fitHeight="90.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@imagem_logo_museu.jpg" />
+                            </image>
+                        </ImageView>
+                        <Label styleClass="titulo" text="Museu Treze de Maio" />
+                        <Label styleClass="subtitulo" text="Acesse sua conta para continuar" />
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="10.0" />
+                    </VBox.margin>
+                </VBox>
+
+                <Label styleClass="rotulo" text="E-mail:" />
+                <TextField fx:id="txtEmail" promptText="exemplo@gmail.com" styleClass="campo" />
+
+                <Label styleClass="rotulo" text="Senha:" />
+                <PasswordField fx:id="txtSenhaField" promptText="Digite sua senha" styleClass="campo" />
+
+                <Label fx:id="lblMensagem" styleClass="mensagem-erro" wrapText="true" />
+
+                <Button fx:id="btnEntrar" defaultButton="true" maxWidth="Infinity" onAction="#onEntrar" styleClass="botao-entrar" text="ENTRAR" />
+            </children>
+        </VBox>
+    </children>
+</StackPane>

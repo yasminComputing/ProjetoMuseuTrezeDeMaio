@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane prefHeight="720.0" prefWidth="520.0"
+           styleClass="root-verde"
+           stylesheets="@login.css"
+           xmlns="http://javafx.com/javafx/17.0.12"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.projetomuseutrezedemaio.controller.EditarNoticiaController">
+
+    <children>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER"
+                    style="-fx-background-color: transparent;">
+            <content>
+                <VBox alignment="CENTER" style="-fx-background-color: transparent;">
+                    <padding>
+                        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+                    </padding>
+
+                    <VBox alignment="CENTER_LEFT" maxWidth="440.0" spacing="12.0" styleClass="card">
+                        <padding>
+                            <Insets top="25.0" bottom="25.0" left="30.0" right="30.0"/>
+                        </padding>
+
+                        <VBox alignment="CENTER" spacing="6.0">
+                            <ImageView fitHeight="70.0" preserveRatio="true">
+                                <image>
+                                    <Image url="@imagem_logo_museu.jpg"/>
+                                </image>
+                            </ImageView>
+                            <Label styleClass="titulo" text="EDITAR NOTÍCIA"/>
+                        </VBox>
+
+                        <Label styleClass="rotulo" text="Título:"/>
+                        <TextField fx:id="txtTitulo" styleClass="campo"/>
+
+                        <Label styleClass="rotulo" text="Resumo:"/>
+                        <TextArea fx:id="txtResumo" prefRowCount="2" wrapText="true" styleClass="campo"/>
+
+                        <Label styleClass="rotulo" text="Texto da notícia:"/>
+                        <TextArea fx:id="txtTexto" prefRowCount="5" wrapText="true" styleClass="campo"/>
+
+                        <Label styleClass="rotulo" text="Imagem de capa:"/>
+                        <Button fx:id="btnSelecionarImagem" maxWidth="Infinity"
+                                onAction="#onSelecionarImagem"
+                                styleClass="botao-secundario" text="Alterar imagem"/>
+                        <Label fx:id="lblImagem" styleClass="subtitulo" wrapText="true"/>
+
+                        <Label styleClass="rotulo" text="Categoria:"/>
+                        <ComboBox fx:id="cmbCategoria" maxWidth="Infinity"
+                                  promptText="Selecione uma categoria" styleClass="campo"/>
+
+                        <Label styleClass="rotulo" text="Situação:"/>
+                        <ComboBox fx:id="cmbSituacao" maxWidth="Infinity" styleClass="campo"/>
+
+                        <CheckBox fx:id="chkDestaque" text="Notícia em destaque"/>
+
+                        <Label fx:id="lblMensagem" styleClass="mensagem-erro" wrapText="true"/>
+
+                        <Button maxWidth="Infinity" onAction="#onSalvar"
+                                styleClass="botao-entrar" text="SALVAR ALTERAÇÕES"/>
+
+                        <Button text="VOLTAR" onAction="#voltar"
+                                maxWidth="Infinity" styleClass="botao-secundario"/>
+                    </VBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </children>
+</StackPane>

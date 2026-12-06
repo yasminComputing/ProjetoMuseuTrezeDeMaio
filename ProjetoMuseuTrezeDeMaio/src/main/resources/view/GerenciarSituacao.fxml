@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.projetomuseutrezedemaio.controller.GerenciarSituacaoController"
+           prefWidth="700.0" prefHeight="600.0"
+           styleClass="root-verde"
+           stylesheets="@login.css">
+
+    <children>
+        <VBox alignment="CENTER_LEFT" spacing="12.0" maxWidth="620.0" styleClass="card">
+            <padding>
+                <Insets top="25.0" right="30.0" bottom="25.0" left="30.0"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+                <ImageView fitHeight="60.0" preserveRatio="true">
+                    <image>
+                        <Image url="@imagem_logo_museu.jpg"/>
+                    </image>
+                </ImageView>
+                <VBox spacing="4.0">
+                    <Label text="PUBLICAR / ARQUIVAR" styleClass="titulo"/>
+                    <Label text="Selecione uma notícia para alterar sua situação"
+                           styleClass="subtitulo" wrapText="true"/>
+                </VBox>
+            </HBox>
+
+            <TableView fx:id="tabelaNoticias" prefHeight="260.0" maxWidth="Infinity" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colTitulo" text="Título" prefWidth="350.0"/>
+                    <TableColumn fx:id="colSituacao" text="Situação" prefWidth="190.0"/>
+                </columns>
+            </TableView>
+
+            <Label text="Nova situação:" styleClass="rotulo"/>
+            <ComboBox fx:id="cmbSituacao" maxWidth="Infinity"
+                      promptText="Selecione a situação" styleClass="campo"/>
+
+            <Label fx:id="lblMensagem" styleClass="mensagem-erro" wrapText="true" maxWidth="Infinity"/>
+
+            <Button text="SALVAR ALTERAÇÃO" onAction="#salvarSituacao"
+                    maxWidth="Infinity" styleClass="botao-entrar"/>
+
+            <Button text="VOLTAR" onAction="#voltar"
+                    maxWidth="Infinity" styleClass="botao-secundario"/>
+        </VBox>
+    </children>
+</StackPane>

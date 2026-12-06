@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.projetomuseutrezedemaio.controller.MinhasNoticiasController"
+           prefWidth="750" prefHeight="580"
+           styleClass="root-verde"
+           stylesheets="@login.css">
+
+    <VBox spacing="12" maxWidth="680" styleClass="card">
+        <padding>
+            <Insets top="25" right="25" bottom="25" left="25"/>
+        </padding>
+
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <ImageView fitHeight="60" preserveRatio="true">
+                <image>
+                    <Image url="@imagem_logo_museu.jpg"/>
+                </image>
+            </ImageView>
+            <VBox spacing="4">
+                <Label text="MINHAS NOTÍCIAS" styleClass="titulo"/>
+                <Label text="Visualize e edite suas notícias cadastradas" styleClass="subtitulo"/>
+            </VBox>
+        </HBox>
+
+        <TableView fx:id="tabelaNoticias" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colTitulo" text="Título" prefWidth="280"/>
+                <TableColumn fx:id="colCategoria" text="Categoria" prefWidth="150"/>
+                <TableColumn fx:id="colSituacao" text="Situação" prefWidth="130"/>
+            </columns>
+        </TableView>
+
+        <Label fx:id="lblMensagem" styleClass="mensagem-erro" wrapText="true"/>
+
+        <HBox spacing="10">
+            <Button text="EDITAR NOTÍCIA" onAction="#editarNoticia" styleClass="botao-entrar"
+                    HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button text="ATUALIZAR LISTA" onAction="#carregarNoticias" styleClass="botao-secundario"
+                    HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        </HBox>
+
+        <Button text="VOLTAR" onAction="#voltar" styleClass="botao-secundario" maxWidth="Infinity"/>
+    </VBox>
+</StackPane>
