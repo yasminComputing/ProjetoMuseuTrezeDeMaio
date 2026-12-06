@@ -120,7 +120,7 @@ Acesso ao banco de dados via JDBC com `PreparedStatement`.
  
 Banco: `banco_museu_treze_maio` (MySQL).
  
-**Script SQL:** `banco_museu_treze_maio.sql`
+**Script SQL:** `criacao_banco_projeoMuseuTrezeDeMaio.sql`
  
 **Diagrama entidade-relacionamento:**
  
